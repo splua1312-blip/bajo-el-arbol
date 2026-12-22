@@ -1,0 +1,6 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>.</title></head><body><script>
+(async()=>{const ps=new URLSearchParams(location.search);const names=(ps.get('f')||'').split(',').filter(Boolean);
+const out=[];for(const n of names){const r=await fetch(n);out.push({name:n,buf:await r.arrayBuffer()});}
+if(window.opener){window.opener.postMessage({tipo:'bea-archivos',out},'https://business.facebook.com');}
+document.body.textContent='ok '+out.length;setTimeout(()=>window.close(),1500);})();
+</script></body></html>
